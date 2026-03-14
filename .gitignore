@@ -35,3 +35,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Environment and local overrides
+.env
+.env.*
+!.env.example
+
+# Docker local overrides
+docker-compose.override.yml

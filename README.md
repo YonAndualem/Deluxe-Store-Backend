@@ -28,9 +28,59 @@ The goal of this project is to practice building full-stack applications by hand
 
 ## 🧑‍💻 Installation
 1. Clone the repository
-2. Set up the PostgreSQL database with the provided SQL file (if available)
-3. Update database configuration settings in the SpringBoot application files
-4. Run the project on your local server
+2. Copy `.env.example` to `.env` if you want to customize DB credentials
+3. Start PostgreSQL in Docker:
+
+	```bash
+	docker compose up -d postgres
+	```
+
+4. Run the backend:
+
+	```bash
+	./mvnw spring-boot:run
+	```
+
+### Run With Dockerized PostgreSQL (Quick Start)
+
+1. Start database:
+
+	```bash
+	docker compose up -d postgres
+	```
+
+2. Confirm it is healthy:
+
+	```bash
+	docker compose ps
+	```
+
+3. Start Spring Boot backend:
+
+	```bash
+	./mvnw spring-boot:run
+	```
+
+### Run Full Stack With Docker (No Local Java Needed)
+
+1. Start PostgreSQL + backend + frontend:
+
+	```bash
+	docker compose up -d --build
+	```
+
+2. Verify running containers:
+
+	```bash
+	docker compose ps
+	```
+
+3. Open frontend at `http://localhost:3000` and backend at `http://localhost:8080`
+
+The app uses environment-aware datasource properties with defaults:
+- URL: `jdbc:postgresql://localhost:5432/ecomerce1`
+- Username: `postgres`
+- Password: `1234`
 
 ## 🤝 Contribution
 Feel free to fork the repository, submit pull requests, or suggest improvements. Contributions are always welcome!

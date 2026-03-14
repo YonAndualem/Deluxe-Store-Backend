@@ -1,0 +1,17 @@
+target
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# Local environment files
+.env
+.env.*
+
+# Docker and docs not needed in image build context
+docker-compose*.yml
+README.md
+HELP.md
+postman
+images
